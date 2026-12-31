@@ -1,7 +1,7 @@
 {
   "description": "Verificação guiada e 100% local do aviso de incidente com chaves Pix: o Banco Central comunicou em 22/12/2026 a exposição de dados de 471.843 chaves da Neon é o aviso oficial só chega pelo aplicativo ou internet banking. Canal, pedido da mensagem e situação entram, sai o veredito com a regra citada é o roteiro seguro, sem pedir CPF, senha nem chave.",
   "devDependencies": {
-    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/core": "^10.2.0",
     "@stryker-mutator/vitest-runner": "^10.1.1",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
