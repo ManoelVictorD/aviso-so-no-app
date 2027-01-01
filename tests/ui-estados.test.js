@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { avaliar } from '../src/lib/regras.js';
 import { EXEMPLO } from '../src/lib/dados.js';
-import { montarErros, montarResultado, montarSalvos } from '../src/ui.js';
+import { montarCarregando, montarErros, montarResultado, montarSalvos } from '../src/ui.js';
 import { montarRelatorio } from '../src/lib/relatorio.js';
 
 describe('ui do resultado', () => {
@@ -53,6 +53,16 @@ describe('ui do resultado', () => {
     const erros = montarErros(document, ['Falta responder X']);
     expect(erros.getAttribute('role')).toBe('alert');
     expect(erros.textContent).toContain('Falta responder X');
+  });
+
+  it('estado carregando anuncia espera sem virar resultado', () => {
+    const node = montarCarregando(document);
+    expect(node.getAttribute('role')).toBe('status');
+    expect(node.getAttribute('aria-busy')).toBe('true');
+    expect(node.textContent).toContain('Conferindo o aviso');
+    expect(node.querySelectorAll('.carregando-barra').length).toBe(3);
+    const importando = montarCarregando(document, 'Carregando o arquivo de conferências');
+    expect(importando.getAttribute('aria-label')).toContain('Carregando');
   });
 
   it('relatório em texto puro com fonte e validade', () => {

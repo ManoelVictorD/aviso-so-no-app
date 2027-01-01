@@ -25,6 +25,26 @@ Aplicação web estática (PWA) servida no GitHub Pages, sem backend, sem conta,
 | Console vazando erro ou dado | Gate de console silencioso no fluxo principal |
 | Acessibilidade quebrada | Axe sem violacao critica ou seria em 3 viewports, foco visível, alvos de toque de 44px |
 
+## Catálogo de ameaças A57 a A64 aplicado a este produto
+
+Cobertura declarada por catálogo e por superfície, sem declarar cobertura
+absoluta. Superfície real: página estática local, sem conta, sem servidor,
+sem coleta. Probabilidade baixa não exclui ameaça da matriz.
+
+| Item | Leitura neste produto | Prevenção, detecção e evidência |
+|---|---|---|
+| A57 cobertura por catálogo | OWASP Top 10 e ASVS L1 para página estática; STRIDE sobre canal, formulário e arquivo importado | Tabela de ameaças acima, testes estáticos e de UI hostil em `tests/`, SAST e secret scan no CI |
+| A58 ASVS por risco | L1 aplicável, pois não há login, pagamento nem dado em servidor; subir de nível se um dia houver conta | CSP restritiva, sem innerHTML, validação de entrada e de importação em `src/lib/validators.js` |
+| A59 LLM, agente e MCP | N/A por superfície inexistente: o produto não chama modelo, não tem agente nem ferramenta MCP | Nenhuma chave de API no cliente; entrada da pessoa nunca vira instrução executável |
+| A60 KEV cruzado com inventário | Dependências npm são a superfície de componente conhecido vulnerável | Lockfile versionado, Dependabot, auditoria de dependências e SBOM no CI; alerta novo corrige na mesma passada |
+| A61 SLSA e proveniência | Release é o site estático publicado pelo workflow de Pages a partir da main | Actions com SHA pinado e `actions.lock`, Scorecard e atestação verificável no CI |
+| A62 superfícies cloud, IoT, mobile e desktop | Só web e PWA instalável; sem nuvem própria, sem firmware, sem app nativo | Service worker só do casco, manifesto e ícones conferidos no gate visual |
+| A63 humano e engenharia social | É o centro do produto: falso atendente usando dado exposto para pedir código | Veredito por canal e pedido, roteiro de callback pelo número do cartão, nunca pelo número da mensagem |
+| A64 detecção e resposta exercitada | Incidente aqui é regra vencida, fonte errada ou página fora do ar | Frescor com validade até 31/03/2027, workflow diário, uptime e runbook em `docs/RUNBOOK.md` |
+
+A matriz de testes por camada (A65) está em `docs/MATRIZ-TESTES.md`, com
+evidência por camada e N/A nomeado por superfície inexistente.
+
 ## Fora de escopo declarado
 
 - A ferramenta não decide pela instituicao, órgão ou profissional responsável pelo caso.

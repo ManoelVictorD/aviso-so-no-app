@@ -30,6 +30,7 @@
     --subtitulo: clamp(1.4rem, 3vw, 2rem);
     --altura-linha: 1.55;
     --sombra: 0 10px 30px rgba(0, 0, 0, 0.14);
+    --peso-forte: 700;
   }
 }
 
@@ -235,6 +236,23 @@
     border-radius: var(--raio);
     padding: var(--espaco-2);
     background: var(--cartao);
+  }
+  .carregando {
+    border: 2px dashed var(--linha);
+    border-radius: var(--raio);
+    padding: var(--espaco-2);
+    background: var(--cartao);
+    display: grid;
+    gap: var(--espaco-1);
+    min-height: calc(var(--espaco-4) * 3 + var(--espaco-3));
+  }
+  .carregando-rotulo { font-weight: var(--peso-forte); color: var(--primaria); margin: 0; }
+  .carregando-barra {
+    display: block;
+    height: var(--texto);
+    border-radius: var(--raio-menor);
+    background: var(--papel);
+    border: 1px solid var(--linha);
   }
   .lista-salvos { list-style: none; padding: 0; display: grid; gap: var(--espaco-1); }
   .salvo {

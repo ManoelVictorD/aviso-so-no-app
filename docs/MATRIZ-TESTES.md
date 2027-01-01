@@ -18,6 +18,8 @@
 | Dispositivo emulado | Viewports de desktop, tablet e celular nos gates; aparelho fisico não executado, nomeado aqui |
 | Offline e PWA | Service worker do shell, manifesto e icones; instalação conferida no gate visual |
 | Aceitacao | Exemplo determinístico com veredito esperado em teste e no console-check |
+| Antecipatórios | `tests/antecipatorios.test.js`: metamórfico, combinatorial pairwise de canal, pedido, situação e urgência, e golden do exemplo |
+| Estados de UI | `tests/ui-estados.test.js`: carregando, vazio e erro com recuperação |
 | Exploratorio | Sessao de conferência visual das capturas antes da publicação, registrada no log do lote |
 
 Camadas sem superficie neste produto estatico local: firmware, HIL e banco de dados não se aplicam porque não ha hardware nem persistencia em servidor; a persistencia local e testada na camada de unidade e UI.

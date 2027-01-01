@@ -116,6 +116,24 @@ export function montarSalvos(doc, casos, callbacks = {}) {
   return raiz;
 }
 
+// Estado carregando (A95): esqueleto com a mesma largura do resultado,
+// anunciado por role=status, sem deslocar o layout quando o veredito
+// substitui o esqueleto. Usado ao importar arquivo e ao conferir.
+export function montarCarregando(doc, rotulo = 'Conferindo o aviso, um instante') {
+  const caixa = el(doc, 'div', 'carregando');
+  caixa.setAttribute('role', 'status');
+  caixa.setAttribute('aria-busy', 'true');
+  caixa.setAttribute('aria-label', rotulo);
+  caixa.append(el(doc, 'p', 'carregando-rotulo', rotulo));
+  for (const largura of ['92%', '76%', '58%']) {
+    const barra = el(doc, 'span', 'carregando-barra');
+    barra.style.width = largura;
+    barra.setAttribute('aria-hidden', 'true');
+    caixa.append(barra);
+  }
+  return caixa;
+}
+
 export function montarErros(doc, erros) {
   const caixa = el(doc, 'div', 'erros');
   caixa.setAttribute('role', 'alert');
